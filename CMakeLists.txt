@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(vk_canvas_windows CXX C)
 
-set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../..)
+# The essential library is the submodule src_VkCanvasLbLaw (its root is the library; there is no core/ folder).
+set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/src_VkCanvasLbLaw)
 
-add_subdirectory(${REPO_ROOT}/core ${CMAKE_BINARY_DIR}/core)
+add_subdirectory(${REPO_ROOT} ${CMAKE_BINARY_DIR}/core)
 
 # Compile shaders next to the executable: FileAssetReader reads <exe>/assets/.
 # Every shader this repository's renderer loads lives in shaders_src/ here:
@@ -56,7 +57,7 @@ target_link_libraries(vk_canvas
 # repository test_VkCanvasLbLaw (tests/core); they are built only when it is found
 # (override with -DVCE_TEST_DIR=<checkout>). They link vk_canvas_engine only for
 # its include dirs + the tested objects.
-set(VCE_TEST_DIR ${REPO_ROOT}/../test_VkCanvasLbLaw CACHE PATH "test_VkCanvasLbLaw checkout (optional)")
+set(VCE_TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../test_VkCanvasLbLaw CACHE PATH "test_VkCanvasLbLaw checkout (optional)")
 foreach(test_name layout_test animated_float_test frame_input_test output_target_test)
     if(EXISTS ${VCE_TEST_DIR}/tests/core/${test_name}.cc)
         add_executable(${test_name} ${VCE_TEST_DIR}/tests/core/${test_name}.cc)
